@@ -22,12 +22,20 @@ export const services: Service[] = [
   { id: 'pezinho', name: 'Pezinho e sobrancelha', description: 'Manutenção rápida entre um corte e outro.', price: 20, minutes: 30 },
 ]
 
-export type Barber = { id: string; name: string; role: string; initials: string; color: string }
+/** photo: caminho em /public (ex.: '/fotos/ze.jpg'). Vazio = placeholder em duotom. */
+export type Barber = { id: string; name: string; role: string; initials: string; color: string; photo?: string }
 
 export const barbers: Barber[] = [
   { id: 'ze', name: 'Seu Zé', role: 'Fundador · navalha clássica', initials: 'SZ', color: 'var(--c-blue)' },
   { id: 'marquinhos', name: 'Marquinhos', role: 'Degradê e desenhos', initials: 'MQ', color: 'var(--c-red)' },
   { id: 'dudu', name: 'Dudu', role: 'Barba e corte infantil', initials: 'DU', color: 'var(--c-green)' },
+]
+
+/** Fotos da casa. Coloque os arquivos em /public/fotos e preencha src. */
+export const gallery: { src?: string; caption: string }[] = [
+  { caption: 'A cadeira de couro, desde 1987' },
+  { caption: 'Navalha, pincel e toalha quente' },
+  { caption: 'A esquina da casa, no Méier' },
 ]
 
 /** Horário de funcionamento por dia da semana (0 = domingo). null = fechado. */

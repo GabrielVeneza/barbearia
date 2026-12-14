@@ -5,18 +5,22 @@
   --c-blue-deep: #12295f;
   --c-red: #c4232f;
   --c-green: #1d6b52;
-  --c-ink: #15171f;
-  --c-ink-2: #4a4f5e;
-  --c-ink-3: #6b7080;
-  --c-paper: #f6f6f3;
+  --c-navy: #0b1838;
+  --c-ink: #121522;
+  --c-ink-2: #474c5c;
+  --c-ink-3: #5f6475;
+  --c-paper: #f3efe6;
+  --c-cream: #fbf9f4;
   --c-white: #ffffff;
-  --c-line: #dedfe3;
-  --c-blue-soft: #e8edf8;
+  --c-line: #dcd7cb;
+  --c-blue-soft: #e6ecf8;
+  --c-brass: #d8b26a;
 
   --f-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
   --f-body: 'Figtree Variable', system-ui, sans-serif;
 
   --ease: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --r: 6px;
   --gutter: clamp(1.25rem, 5vw, 4rem);
 }
@@ -51,6 +55,7 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  scrollbar-color: var(--c-blue) var(--c-paper);
 }
 h1,
 h2,
