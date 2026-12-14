@@ -1,0 +1,205 @@
+
+:root {
+  /* placa de rua carioca, poste de barbeiro, azulejo */
+  --c-blue: #1b3c87;
+  --c-blue-deep: #12295f;
+  --c-red: #c4232f;
+  --c-green: #1d6b52;
+  --c-ink: #15171f;
+  --c-ink-2: #4a4f5e;
+  --c-ink-3: #6b7080;
+  --c-paper: #f6f6f3;
+  --c-white: #ffffff;
+  --c-line: #dedfe3;
+  --c-blue-soft: #e8edf8;
+
+  --f-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --f-body: 'Figtree Variable', system-ui, sans-serif;
+
+  --ease: cubic-bezier(0.25, 1, 0.5, 1);
+  --r: 6px;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+body {
+  margin: 0;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-family: var(--f-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+::selection {
+  background: var(--c-blue);
+  color: var(--c-white);
+}
+:focus-visible {
+  outline: 2px solid var(--c-red);
+  outline-offset: 3px;
+}
+input,
+textarea {
+  caret-color: var(--c-red);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.display {
+  font-family: var(--f-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.92;
+}
+
+/* ---------- Placa esmaltada (logo) ---------- */
+.plate {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.35em 0.8em 0.3em;
+  border-radius: 0.35em;
+  background: var(--c-blue);
+  color: var(--c-white);
+  box-shadow:
+    inset 0 0 0 0.14em var(--c-blue),
+    inset 0 0 0 0.24em var(--c-white);
+  font-family: var(--f-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+.plate small {
+  font-size: 0.42em;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  margin-bottom: 0.2em;
+  opacity: 0.9;
+}
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.4rem;
+  border: 2px solid transparent;
+  border-radius: var(--r);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.15s var(--ease);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-red {
+  background: var(--c-red);
+  color: var(--c-white);
+}
+.btn-red:hover:not([disabled]) {
+  background: #a51b26;
+}
+.btn-blue {
+  background: var(--c-blue);
+  color: var(--c-white);
+}
+.btn-blue:hover:not([disabled]) {
+  background: var(--c-blue-deep);
+}
+.btn-line {
+  border-color: currentColor;
+  background: transparent;
+}
+.btn-line:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.btn-sm {
+  min-height: 2.4rem;
+  padding: 0 0.9rem;
+  font-size: 0.875rem;
+}
+
+.spinner {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
