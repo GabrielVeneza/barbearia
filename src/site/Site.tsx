@@ -311,6 +311,23 @@ export function Site() {
             </a>
             . <Link to="/painel">Painel do barbeiro</Link>
           </p>
+          <p className="foot-fine foot-credits">
+            Fotos ilustrativas do Wikimedia Commons (tratadas em duotom):{' '}
+            {gallery
+              .filter((g) => g.credit)
+              .map((g, i, all) => (
+                <span key={g.caption}>
+                  <a href={g.credit!.source} target="_blank" rel="noreferrer">
+                    {g.credit!.author}
+                  </a>{' '}
+                  (
+                  <a href={g.credit!.licenseUrl} target="_blank" rel="noreferrer">
+                    {g.credit!.license}
+                  </a>
+                  ){i < all.length - 1 ? ', ' : '.'}
+                </span>
+              ))}
+          </p>
         </div>
       </footer>
     </div>

@@ -31,11 +31,43 @@ export const barbers: Barber[] = [
   { id: 'dudu', name: 'Dudu', role: 'Barba e corte infantil', initials: 'DU', color: 'var(--c-green)' },
 ]
 
-/** Fotos da casa. Coloque os arquivos em /public/fotos e preencha src. */
-export const gallery: { src?: string; caption: string }[] = [
-  { caption: 'A cadeira de couro, desde 1987' },
-  { caption: 'Navalha, pincel e toalha quente' },
-  { caption: 'A esquina da casa, no Méier' },
+/**
+ * Fotos da casa. Coloque os arquivos em /public/fotos e preencha src.
+ * credit: fotos de bancos públicos com licença que pede atribuição (aparece no rodapé).
+ */
+export type Credit = { author: string; license: string; licenseUrl: string; source: string }
+
+export const gallery: { src?: string; caption: string; credit?: Credit }[] = [
+  {
+    src: '/fotos/cadeira.webp',
+    caption: 'A cadeira de couro, desde 1987',
+    credit: {
+      author: 'Kgbo',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      source: 'https://commons.wikimedia.org/wiki/File:Barber_Bros_Co,_Isle_of_Capri,_Queensland_05.jpg',
+    },
+  },
+  {
+    src: '/fotos/navalha.webp',
+    caption: 'Navalha, pincel e toalha quente',
+    credit: {
+      author: 'Toxophilus',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      source: 'https://commons.wikimedia.org/wiki/File:Straight_razor.jpg',
+    },
+  },
+  {
+    src: '/fotos/esquina.webp',
+    caption: 'A esquina da casa, no Méier',
+    credit: {
+      author: 'Mike Peel',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      source: 'https://commons.wikimedia.org/wiki/File:Around_Paraty,_Brazil_2018_319.jpg',
+    },
+  },
 ]
 
 /** Horário de funcionamento por dia da semana (0 = domingo). null = fechado. */

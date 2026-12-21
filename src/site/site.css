@@ -1268,8 +1268,20 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* a foto dá o claro e o escuro, a cor do fundo só tinge: com multiply, fotos reais sumiam nos tons escuros */
   filter: grayscale(1) contrast(1.15);
+  mix-blend-mode: luminosity;
+}
+/* devolve a cor da casa aos claros da foto, sem apagar os escuros */
+.photo:has(img)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--tone, var(--c-blue));
   mix-blend-mode: multiply;
+  opacity: 0.6;
+  pointer-events: none;
 }
 .photo::after {
   content: '';
